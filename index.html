@@ -20,36 +20,36 @@
             font-family: 'Lalezar', cursive;
             color: white;
             display: flex;
-            flex-direction: row-reverse; /* قرارگیری سایدبار در راست و محتوا در چپ */
+            flex-direction: row-reverse;
+            overflow-x: hidden;
         }
         
-        /* بخش محتوای اصلی سایت */
+        /* بخش محتوای اصلی سایت - حذف حاشیه‌های اضافی برای بزرگتر شدن کل صفحات */
         .main-wrapper {
             flex: 1;
-            margin-right: 260px; /* ایجاد فضا برای سایدبار راست */
-            padding: 40px;
+            margin-right: 260px; /* فضای ثابت سایدبار */
+            padding: 20px; /* کم کردن پدینگ برای حداکثر استفاده از فضا */
             display: flex;
             flex-direction: column;
             align-items: center;
             min-height: 100vh;
         }
 
-        /* بخش هدر حاوی تصویر */
+        /* بخش هدر حاوی تصویر - عریض‌تر و بزرگتر */
         .header-section {
             width: 100%;
-            max-width: 1200px;
+            max-width: 100%; /* تغییر به ۱۰۰٪ برای پر کردن کامل صفحه */
             position: relative;
             padding: 40px;
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
-            min-height: 300px;
+            min-height: 280px;
             overflow: hidden;
             border-radius: 24px;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
         }
 
-        /* فید شدن عکس */
         .header-bg-img {
             position: absolute;
             top: 0;
@@ -83,19 +83,20 @@
             margin-top: 5px;
         }
         
+        /* کانتینر اصلی بزرگتر شده تا تمام فضا را پر کند */
         .container {
             width: 100%;
-            max-width: 1200px;
+            max-width: 100%; 
         }
 
-        /* دکمه‌ها در دسکتاپ */
+        /* دکمه‌ها */
         .buttons-container {
             width: 100%;
             display: grid;
-            grid-template-columns: 1fr 1fr; /* چیدمان دو ستونه دسکتاپ */
+            grid-template-columns: 1fr 1fr;
             gap: 25px;
             margin-top: 15px;
-            margin-bottom: 40px;
+            margin-bottom: 35px;
         }
         
         .btn {
@@ -184,18 +185,18 @@
 
         .section-title {
             font-size: 28px;
-            margin: 35px 0 20px;
+            margin: 30px 0 20px;
             text-align: right;
             color: #00ff88;
             border-right: 4px solid #00ff88;
             padding-right: 12px;
         }
         
-        /* گرید قابلیت‌ها به صورت ۴ ستونه در دسکتاپ */
+        /* گرید قابلیت‌ها با ابعاد بزرگتر */
         .features-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 15px;
+            gap: 20px;
             width: 100%;
             margin-bottom: 30px;
         }
@@ -204,7 +205,7 @@
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 18px;
-            height: 140px;
+            height: 150px; /* افزایش ارتفاع باکس‌ها */
             padding: 15px;
             display: flex;
             flex-direction: column;
@@ -223,12 +224,11 @@
         }
 
         .feature-text {
-            font-size: 16px;
+            font-size: 18px; /* بزرگتر شدن فونت قابلیت‌ها */
             line-height: 1.4;
             color: #e0e0e0;
         }
         
-        /* لیست پیشنهادات دو ستونه در دسکتاپ */
         .suggestions-list {
             width: 100%;
             display: grid;
@@ -240,8 +240,8 @@
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 15px;
-            padding: 18px;
-            font-size: 20px;
+            padding: 22px; /* افزایش پدینگ جهت بزرگتر شدن */
+            font-size: 22px; /* بزرگتر شدن فونت پیشنهادات */
             text-align: center;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
             transition: background 0.2s;
@@ -315,11 +315,11 @@
             width: fit-content;
         }
         
-        /* آی‌فریم دسکتاپ */
+        /* آی‌فریم کاملاً تمام‌صفحه بدون فضای خالی اضافه */
         #iframe-page {
             display: none;
             width: 100%;
-            height: calc(100vh - 80px);
+            height: calc(100vh - 40px); /* پر کردن کامل طول دسکتاپ */
             padding: 0;
         }
 
@@ -331,7 +331,7 @@
             background: #141414;
         }
 
-        /* نوار ناوبری تبدیل شده به سایدبار عمودی در سمت راست دسکتاپ */
+        /* ساختار سایدبار ثابت */
         .bottom-nav-bar {
             position: fixed;
             top: 0;
@@ -341,26 +341,40 @@
             height: 100vh;
             background-color: #1a1a1a; 
             border-left: 1px solid #333;
-            border-top: none;
-            border-radius: 0px !important; 
             display: flex;
-            flex-direction: column; /* تغییر جهت به عمودی */
+            flex-direction: column;
             justify-content: flex-start;
             align-items: center;
             z-index: 999;
             box-shadow: -4px 0 20px rgba(0,0,0,0.6);
-            padding-top: 40px;
-            gap: 15px;
+            padding: 30px 0;
         }
 
-        /* عنوان بالای سایدبار */
+        .sidebar-header {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
         .sidebar-brand {
             font-size: 24px;
             color: #00ff88;
-            margin-bottom: 40px;
             text-shadow: 0 0 10px rgba(0, 255, 136, 0.4);
             text-align: center;
             width: 100%;
+        }
+
+        /* منوی ناوبری اصلی */
+        .nav-menu-items {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
         }
 
         .nav-item {
@@ -368,13 +382,13 @@
             border: none;
             color: #888;
             display: flex;
-            flex-direction: row-reverse; /* آیکون راست، متن چپ */
+            flex-direction: row-reverse;
             align-items: center;
             justify-content: flex-start;
             cursor: pointer;
             width: 85%;
             height: 55px;
-            padding: 0 20px;
+            padding: 0 15px;
             border-radius: 12px;
             font-family: 'Lalezar', cursive;
             transition: all 0.2s ease;
@@ -394,12 +408,12 @@
             stroke-width: 2;
             stroke-linecap: round;
             stroke-linejoin: round;
-            transition: all 0.2s ease;
+            flex-shrink: 0;
         }
 
         .nav-item span {
-            font-size: 18px;
-            transition: all 0.2s ease;
+            font-size: 19px;
+            white-space: nowrap;
         }
 
         .nav-item.active {
@@ -410,6 +424,15 @@
         .nav-item.active svg {
             stroke: #00ff88;
             filter: drop-shadow(0 0 5px rgba(0,255,136,0.5));
+        }
+
+        /* بخش پشتیبانی در انتهای منو */
+        .sidebar-footer {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.05);
         }
         
         .modal {
@@ -435,6 +458,17 @@
             font-size: 24px;
             box-shadow: 0 0 30px rgba(0, 255, 136, 0.5);
         }
+
+        .support-email-box {
+            background: rgba(255,255,255,0.05);
+            padding: 10px;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-family: sans-serif;
+            font-size: 20px;
+            color: #00ff88;
+            border: 1px dashed rgba(0,255,136,0.4);
+        }
         
         .close-modal {
             margin-top: 25px;
@@ -447,24 +481,35 @@
 <body>
 
     <div class="bottom-nav-bar">
-        <div class="sidebar-brand">هوش مصنوعی صبح دانش</div>
+        <div class="sidebar-header">
+            <div class="sidebar-brand">هوش مصنوعی صبح دانش</div>
+        </div>
         
-        <button class="nav-item active" id="nav-home">
-            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-            <span>خانه</span>
-        </button>
-        <button class="nav-item" id="nav-ai">
-            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            <span>هوش مصنوعی</span>
-        </button>
-        <button class="nav-item" id="nav-features">
-            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            <span>قابلیت‌ها</span>
-        </button>
-        <button class="nav-item" id="nav-settings">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-            <span>تنظیمات</span>
-        </button>
+        <div class="nav-menu-items">
+            <button class="nav-item active" id="nav-home">
+                <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                <span>خانه</span>
+            </button>
+            <button class="nav-item" id="nav-ai">
+                <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span>هوش مصنوعی</span>
+            </button>
+            <button class="nav-item" id="nav-features">
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span>قابلیت‌ها</span>
+            </button>
+            <button class="nav-item" id="nav-settings">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                <span>تنظیمات</span>
+            </button>
+        </div>
+
+        <div class="sidebar-footer">
+            <button class="nav-item" id="openSupport">
+                <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <span>پشتیبانی</span>
+            </button>
+        </div>
     </div>
 
     <div class="main-wrapper">
@@ -551,6 +596,20 @@
                     <div class="arrow-top-right">↗</div>
                     <div class="feature-text">پیش‌گویی طنز</div>
                 </div>
+                <div class="feature-box">
+                    <div class="icon-circle">
+                        <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
+                    </div>
+                    <div class="arrow-top-right">↗</div>
+                    <div class="feature-text">تحلیل و تصحیح کدهای برنامه‌نویسی</div>
+                </div>
+                <div class="feature-box">
+                    <div class="icon-circle">
+                        <svg viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+                    </div>
+                    <div class="arrow-top-right">↗</div>
+                    <div class="feature-text">ایده‌پردازی و خلاقیت کسب‌وکار</div>
+                </div>
             </div>
 
             <div class="section-title">پیشنهاد سوال از صبح دانش</div>
@@ -622,7 +681,16 @@
         </div>
     </div>
 
-    <script>
+    <div class="modal" id="supportModal">
+        <div class="modal-content">
+            <h3>ارتباط با پشتیبانی صبح دانش</h3>
+            <p style="font-size: 18px; margin-top: 10px; color: #ccc;">برای ارسال پیام یا گزارش مشکلات از ایمیل زیر استفاده کنید:</p>
+            <div class="support-email-box">arshammajidi168@gmail.com</div>
+            <div class="close-modal" onclick="document.getElementById('supportModal').style.display='none'">بستن</div>
+        </div>
+    </div>
+
+    <script {nonce}>
         const chatUrl = "https://chat.cxgenie.ai?aid=1b6a6a5f-9730-4a0c-b697-8aaf7dc64617&lang=fa";
 
         // تشخیص زمان و تغییر متن سلام
@@ -664,7 +732,12 @@
             window.scrollTo(0, 0);
         }
 
-        // رویدادهای سایدبار ناوبری راست
+        // باز شدن اطلاعات پشتیبانی
+        document.getElementById('openSupport').addEventListener('click', function() {
+            document.getElementById('supportModal').style.display = 'flex';
+        });
+
+        // رویدادهای سایدبار ناوبری
         document.getElementById('nav-features').addEventListener('click', function() {
             clearActiveTabs();
             this.classList.add('active');
